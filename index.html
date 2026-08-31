@@ -1,0 +1,3007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartCRM | Customer Relationship Management</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* =====================================================
+           AUTHENTICATION
+        ===================================================== */
+
+        .auth-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(circle at top left, #dbeafe, transparent 35%),
+                radial-gradient(circle at bottom right, #ede9fe, transparent 35%),
+                #f8fafc;
+            padding: 25px;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 620px;
+            background: #fff;
+            border-radius: 22px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            box-shadow: 0 25px 70px rgba(15, 23, 42, 0.15);
+        }
+
+        .auth-brand {
+            background:
+                linear-gradient(145deg, #1d4ed8, #2563eb 55%, #7c3aed);
+            color: white;
+            padding: 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-brand::before,
+        .auth-brand::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+        }
+
+        .auth-brand::before {
+            width: 300px;
+            height: 300px;
+            right: -120px;
+            top: -80px;
+        }
+
+        .auth-brand::after {
+            width: 240px;
+            height: 240px;
+            left: -100px;
+            bottom: -80px;
+        }
+
+        .auth-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .auth-logo-icon {
+            width: 46px;
+            height: 46px;
+            background: white;
+            color: #2563eb;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            font-weight: 900;
+        }
+
+        .auth-logo span {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .auth-brand h1 {
+            font-size: 42px;
+            line-height: 1.15;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .auth-brand p {
+            color: rgba(255,255,255,0.82);
+            max-width: 430px;
+            font-size: 15px;
+            line-height: 1.8;
+            position: relative;
+            z-index: 2;
+        }
+
+        .auth-features {
+            margin-top: 35px;
+            display: grid;
+            gap: 14px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .auth-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .auth-feature-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-form-area {
+            padding: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-form-box {
+            width: 100%;
+            max-width: 390px;
+        }
+
+        .auth-form-box h2 {
+            font-size: 28px;
+            color: #0f172a;
+            margin-bottom: 7px;
+        }
+
+        .auth-subtitle {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .auth-input-group {
+            margin-bottom: 17px;
+        }
+
+        .auth-input-group label {
+            display: block;
+            color: #334155;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .auth-input-wrapper {
+            position: relative;
+        }
+
+        .auth-input-wrapper span {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+        }
+
+        .auth-input {
+            width: 100%;
+            height: 45px;
+            padding: 0 13px 0 40px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            outline: none;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .auth-input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.08);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            color: #64748b;
+        }
+
+        .auth-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 8px 0 20px;
+            font-size: 12px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #64748b;
+        }
+
+        .auth-link {
+            border: none;
+            background: transparent;
+            color: #2563eb;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .auth-submit {
+            width: 100%;
+            height: 46px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .auth-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(37,99,235,0.25);
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 22px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .auth-switch button {
+            border: none;
+            background: transparent;
+            color: #2563eb;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .auth-message {
+            display: none;
+            padding: 10px 12px;
+            border-radius: 7px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .auth-message.error {
+            display: block;
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .auth-message.success {
+            display: block;
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .password-strength {
+            height: 4px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            margin-top: 7px;
+            overflow: hidden;
+        }
+
+        .password-strength-bar {
+            width: 0;
+            height: 100%;
+            transition: 0.3s;
+        }
+
+        .terms {
+            display: flex;
+            align-items: flex-start;
+            gap: 7px;
+            font-size: 11px;
+            color: #64748b;
+            margin: 10px 0 18px;
+        }
+
+        .terms input {
+            margin-top: 2px;
+        }
+
+
+        /* =====================================================
+           CRM APPLICATION
+        ===================================================== */
+
+        #crmApp {
+            display: none;
+        }
+
+        #crmApp.visible {
+            display: block;
+        }
+
+        .logout-btn {
+            width: 100%;
+            margin-top: 25px;
+            border: 1px solid #334155;
+            background: transparent;
+            color: #cbd5e1;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .logout-btn:hover {
+            background: #1e293b;
+            color: white;
+        }
+
+        .logged-user-name {
+            font-size: 12px;
+            color: #94a3b8;
+            padding: 0 12px;
+            margin-top: 15px;
+        }
+
+
+        /* =====================================================
+           AUTH RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 800px) {
+
+            .auth-container {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+
+            .auth-brand {
+                display: none;
+            }
+
+            .auth-form-area {
+                padding: 40px 25px;
+            }
+        }
+
+        @media (max-width: 450px) {
+
+            .auth-screen {
+                padding: 10px;
+            }
+
+            .auth-container {
+                min-height: auto;
+                border-radius: 14px;
+            }
+
+            .auth-form-area {
+                padding: 35px 20px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     LOGIN / REGISTER SCREEN
+===================================================== -->
+
+<div
+    class="auth-screen"
+    id="authScreen"
+>
+
+    <div class="auth-container">
+
+
+        <!-- LEFT BRANDING -->
+
+        <div class="auth-brand">
+
+            <div class="auth-logo">
+
+                <div class="auth-logo-icon">
+                    S
+                </div>
+
+                <span>
+                    SmartCRM
+                </span>
+
+            </div>
+
+
+            <h1>
+                Grow your business with smarter relationships.
+            </h1>
+
+
+            <p>
+                Manage customers, leads, deals and tasks from one
+                powerful customer relationship management platform.
+            </p>
+
+
+            <div class="auth-features">
+
+                <div class="auth-feature">
+
+                    <div class="auth-feature-icon">
+                        ✓
+                    </div>
+
+                    Manage customers easily
+
+                </div>
+
+
+                <div class="auth-feature">
+
+                    <div class="auth-feature-icon">
+                        ✓
+                    </div>
+
+                    Track your sales pipeline
+
+                </div>
+
+
+                <div class="auth-feature">
+
+                    <div class="auth-feature-icon">
+                        ✓
+                    </div>
+
+                    Monitor business performance
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT FORM -->
+
+        <div class="auth-form-area">
+
+            <div class="auth-form-box">
+
+
+                <!-- LOGIN -->
+
+                <form
+                    class="auth-form active"
+                    id="loginForm"
+                >
+
+                    <h2>
+                        Welcome back
+                    </h2>
+
+                    <p class="auth-subtitle">
+                        Sign in to continue to your SmartCRM account.
+                    </p>
+
+
+                    <div
+                        class="auth-message"
+                        id="loginMessage"
+                    ></div>
+
+
+                    <div class="auth-input-group">
+
+                        <label>
+                            Email Address
+                        </label>
+
+                        <div class="auth-input-wrapper">
+
+                            <span>
+                                ✉
+                            </span>
+
+                            <input
+                                class="auth-input"
+                                type="email"
+                                id="loginEmail"
+                                placeholder="you@example.com"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="auth-input-group">
+
+                        <label>
+                            Password
+                        </label>
+
+                        <div class="auth-input-wrapper">
+
+                            <span>
+                                🔒
+                            </span>
+
+                            <input
+                                class="auth-input"
+                                type="password"
+                                id="loginPassword"
+                                placeholder="Enter your password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                onclick="togglePassword('loginPassword', this)"
+                            >
+                                👁
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="auth-options">
+
+                        <label class="remember">
+
+                            <input
+                                type="checkbox"
+                                id="rememberMe"
+                            >
+
+                            Remember me
+
+                        </label>
+
+
+                        <button
+                            type="button"
+                            class="auth-link"
+                            onclick="forgotPassword()"
+                        >
+                            Forgot password?
+                        </button>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="auth-submit"
+                    >
+                        Sign In
+                    </button>
+
+
+                    <div class="auth-switch">
+
+                        Don't have an account?
+
+                        <button
+                            type="button"
+                            onclick="showRegister()"
+                        >
+                            Create account
+                        </button>
+
+                    </div>
+
+                </form>
+
+
+
+                <!-- REGISTER -->
+
+                <form
+                    class="auth-form"
+                    id="registerForm"
+                >
+
+                    <h2>
+                        Create account
+                    </h2>
+
+                    <p class="auth-subtitle">
+                        Create your SmartCRM account in seconds.
+                    </p>
+
+
+                    <div
+                        class="auth-message"
+                        id="registerMessage"
+                    ></div>
+
+
+                    <div class="auth-input-group">
+
+                        <label>
+                            Full Name
+                        </label>
+
+                        <div class="auth-input-wrapper">
+
+                            <span>
+                                👤
+                            </span>
+
+                            <input
+                                class="auth-input"
+                                type="text"
+                                id="registerName"
+                                placeholder="John Doe"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="auth-input-group">
+
+                        <label>
+                            Email Address
+                        </label>
+
+                        <div class="auth-input-wrapper">
+
+                            <span>
+                                ✉
+                            </span>
+
+                            <input
+                                class="auth-input"
+                                type="email"
+                                id="registerEmail"
+                                placeholder="you@example.com"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="auth-input-group">
+
+                        <label>
+                            Password
+                        </label>
+
+                        <div class="auth-input-wrapper">
+
+                            <span>
+                                🔒
+                            </span>
+
+                            <input
+                                class="auth-input"
+                                type="password"
+                                id="registerPassword"
+                                placeholder="Create a strong password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                onclick="togglePassword('registerPassword', this)"
+                            >
+                                👁
+                            </button>
+
+                        </div>
+
+
+                        <div class="password-strength">
+
+                            <div
+                                class="password-strength-bar"
+                                id="strengthBar"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="auth-input-group">
+
+                        <label>
+                            Confirm Password
+                        </label>
+
+                        <div class="auth-input-wrapper">
+
+                            <span>
+                                🔒
+                            </span>
+
+                            <input
+                                class="auth-input"
+                                type="password"
+                                id="confirmPassword"
+                                placeholder="Confirm your password"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <label class="terms">
+
+                        <input
+                            type="checkbox"
+                            id="terms"
+                            required
+                        >
+
+                        <span>
+                            I agree to the Terms of Service and
+                            Privacy Policy.
+                        </span>
+
+                    </label>
+
+
+                    <button
+                        type="submit"
+                        class="auth-submit"
+                    >
+                        Create Account
+                    </button>
+
+
+                    <div class="auth-switch">
+
+                        Already have an account?
+
+                        <button
+                            type="button"
+                            onclick="showLogin()"
+                        >
+                            Sign in
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     CRM APPLICATION
+===================================================== -->
+
+<div id="crmApp">
+
+
+    <!-- SIDEBAR -->
+
+    <aside
+        class="sidebar"
+        id="sidebar"
+    >
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                S
+            </div>
+
+            <span>
+                SmartCRM
+            </span>
+
+        </div>
+
+
+        <div class="nav-title">
+            Main Menu
+        </div>
+
+
+        <a
+            href="#dashboard"
+            class="nav-link active"
+            data-page="dashboard"
+        >
+            <span class="nav-icon">📊</span>
+            Dashboard
+        </a>
+
+
+        <a
+            href="#customers"
+            class="nav-link"
+            data-page="customers"
+        >
+            <span class="nav-icon">👥</span>
+            Customers
+        </a>
+
+
+        <a
+            href="#leads"
+            class="nav-link"
+            data-page="leads"
+        >
+            <span class="nav-icon">🎯</span>
+            Leads
+        </a>
+
+
+        <a
+            href="#deals"
+            class="nav-link"
+            data-page="deals"
+        >
+            <span class="nav-icon">💼</span>
+            Deals
+        </a>
+
+
+        <a
+            href="#tasks"
+            class="nav-link"
+            data-page="tasks"
+        >
+            <span class="nav-icon">✅</span>
+            Tasks
+        </a>
+
+
+        <a
+            href="#calendar"
+            class="nav-link"
+            data-page="calendar"
+        >
+            <span class="nav-icon">📅</span>
+            Calendar
+        </a>
+
+
+        <div class="nav-title">
+            Analytics
+        </div>
+
+
+        <a
+            href="#reports"
+            class="nav-link"
+            data-page="reports"
+        >
+            <span class="nav-icon">📈</span>
+            Reports
+        </a>
+
+
+        <div
+            class="logged-user-name"
+            id="loggedUserName"
+        >
+            Signed in
+        </div>
+
+
+        <button
+            class="logout-btn"
+            onclick="logout()"
+        >
+            🚪 Sign Out
+        </button>
+
+    </aside>
+
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    class="mobile-menu"
+                    id="mobileMenu"
+                >
+                    ☰
+                </button>
+
+
+                <div class="page-title">
+                    Dashboard
+                </div>
+
+
+                <div class="search-box">
+
+                    <span class="search-icon">
+                        🔍
+                    </span>
+
+                    <input
+                        type="text"
+                        id="globalSearch"
+                        placeholder="Search CRM..."
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <button
+                    class="icon-btn"
+                    id="notificationBtn"
+                >
+                    🔔
+                    <span class="notification-dot"></span>
+                </button>
+
+
+                <div class="user-profile">
+
+                    <div
+                        class="user-avatar"
+                        id="userAvatar"
+                    >
+                        JD
+                    </div>
+
+                    <span id="topUserName">
+                        John Doe
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- CONTENT -->
+
+        <div class="content">
+
+
+            <!-- DASHBOARD -->
+
+            <section
+                class="page active-page"
+                id="dashboard"
+            >
+
+                <div class="dashboard-header">
+
+                    <div>
+
+                        <h1>
+                            Dashboard
+                        </h1>
+
+                        <p>
+                            Welcome back! Here's what's happening
+                            with your CRM.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="openCustomerModal()"
+                    >
+                        + Add Customer
+                    </button>
+
+                </div>
+
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <div class="stat-icon blue">
+                                👥
+                            </div>
+
+                        </div>
+
+                        <div
+                            class="stat-value"
+                            id="totalCustomers"
+                        >
+                            0
+                        </div>
+
+                        <div class="stat-label">
+                            Total Customers
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <div class="stat-icon purple">
+                                🎯
+                            </div>
+
+                        </div>
+
+                        <div
+                            class="stat-value"
+                            id="totalLeads"
+                        >
+                            0
+                        </div>
+
+                        <div class="stat-label">
+                            Total Leads
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <div class="stat-icon orange">
+                                💼
+                            </div>
+
+                        </div>
+
+                        <div
+                            class="stat-value"
+                            id="openDeals"
+                        >
+                            0
+                        </div>
+
+                        <div class="stat-label">
+                            Open Deals
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <div class="stat-icon green">
+                                💰
+                            </div>
+
+                        </div>
+
+                        <div
+                            class="stat-value"
+                            id="totalRevenue"
+                        >
+                            $0
+                        </div>
+
+                        <div class="stat-label">
+                            Revenue
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <h2>
+                            Recent Customers
+                        </h2>
+
+                        <button
+                            class="text-btn"
+                            onclick="showPage('customers')"
+                        >
+                            View All
+                        </button>
+
+                    </div>
+
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Company</th>
+                                    <th>Email</th>
+                                    <th>Status</th>
+                                    <th>Added</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="recentCustomers">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- CUSTOMERS -->
+
+            <section
+                class="page"
+                id="customers"
+            >
+
+                <div class="dashboard-header">
+
+                    <div>
+
+                        <h1>
+                            Customers
+                        </h1>
+
+                        <p>
+                            Manage your customer relationships.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="openCustomerModal()"
+                    >
+                        + Add Customer
+                    </button>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div class="search-box">
+
+                            <span class="search-icon">
+                                🔍
+                            </span>
+
+                            <input
+                                type="text"
+                                id="customerSearch"
+                                placeholder="Search customers..."
+                            >
+
+                        </div>
+
+
+                        <select
+                            id="customerStatusFilter"
+                            class="btn btn-secondary"
+                        >
+
+                            <option value="all">
+                                All Status
+                            </option>
+
+                            <option value="Active">
+                                Active
+                            </option>
+
+                            <option value="Prospect">
+                                Prospect
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Company</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="customerTable">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- LEADS -->
+
+            <section
+                class="page"
+                id="leads"
+            >
+
+                <div class="dashboard-header">
+
+                    <div>
+
+                        <h1>
+                            Leads
+                        </h1>
+
+                        <p>
+                            Track and manage your sales leads.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="openLeadModal()"
+                    >
+                        + Add Lead
+                    </button>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div class="search-box">
+
+                            <span class="search-icon">
+                                🔍
+                            </span>
+
+                            <input
+                                type="text"
+                                id="leadSearch"
+                                placeholder="Search leads..."
+                            >
+
+                        </div>
+
+
+                        <select
+                            id="leadStatusFilter"
+                            class="btn btn-secondary"
+                        >
+
+                            <option value="all">
+                                All Status
+                            </option>
+
+                            <option value="New">
+                                New
+                            </option>
+
+                            <option value="Contacted">
+                                Contacted
+                            </option>
+
+                            <option value="Qualified">
+                                Qualified
+                            </option>
+
+                            <option value="Proposal">
+                                Proposal
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>Lead</th>
+                                    <th>Company</th>
+                                    <th>Source</th>
+                                    <th>Score</th>
+                                    <th>Status</th>
+                                    <th>Value</th>
+                                    <th>Actions</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="leadTable">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- DEALS -->
+
+            <section
+                class="page"
+                id="deals"
+            >
+
+                <div class="dashboard-header">
+
+                    <div>
+
+                        <h1>
+                            Deals
+                        </h1>
+
+                        <p>
+                            Manage your sales pipeline.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="openDealModal()"
+                    >
+                        + Add Deal
+                    </button>
+
+                </div>
+
+
+                <div
+                    class="kanban"
+                    id="kanban"
+                ></div>
+
+            </section>
+
+
+
+            <!-- TASKS -->
+
+            <section
+                class="page"
+                id="tasks"
+            >
+
+                <div class="dashboard-header">
+
+                    <div>
+
+                        <h1>
+                            Tasks
+                        </h1>
+
+                        <p>
+                            Stay organized and complete your activities.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="openTaskModal()"
+                    >
+                        + Add Task
+                    </button>
+
+                </div>
+
+
+                <div
+                    class="task-grid"
+                    id="taskGrid"
+                ></div>
+
+            </section>
+
+
+
+            <!-- CALENDAR -->
+
+            <section
+                class="page"
+                id="calendar"
+            >
+
+                <div class="dashboard-header">
+
+                    <div>
+
+                        <h1>
+                            Calendar
+                        </h1>
+
+                        <p>
+                            View your CRM activities and schedule.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-body">
+
+                        <div class="calendar-header">
+
+                            <h2 id="calendarMonth">
+                                Calendar
+                            </h2>
+
+
+                            <div class="calendar-controls">
+
+                                <button
+                                    class="calendar-btn"
+                                    onclick="changeMonth(-1)"
+                                >
+                                    ←
+                                </button>
+
+                                <button
+                                    class="calendar-btn"
+                                    onclick="changeMonth(1)"
+                                >
+                                    →
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            class="calendar-grid"
+                            id="calendarDays"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- REPORTS -->
+
+            <section
+                class="page"
+                id="reports"
+            >
+
+                <div class="dashboard-header">
+
+                    <div>
+
+                        <h1>
+                            Reports
+                        </h1>
+
+                        <p>
+                            Review your CRM performance.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <div
+                            class="stat-value"
+                            id="reportRevenue"
+                        >
+                            $0
+                        </div>
+
+                        <div class="stat-label">
+                            Total Revenue
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div
+                            class="stat-value"
+                            id="reportWon"
+                        >
+                            0
+                        </div>
+
+                        <div class="stat-label">
+                            Deals Won
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div
+                            class="stat-value"
+                            id="averageDeal"
+                        >
+                            $0
+                        </div>
+
+                        <div class="stat-label">
+                            Average Deal
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <h2>
+                            Sales Pipeline
+                        </h2>
+
+                    </div>
+
+
+                    <div class="card-body">
+
+                        <p>
+                            New Leads:
+                            <strong id="newLeadCount">0</strong>
+                        </p>
+
+                        <p>
+                            Qualified:
+                            <strong id="qualifiedCount">0</strong>
+                        </p>
+
+                        <p>
+                            Proposals:
+                            <strong id="proposalCount">0</strong>
+                        </p>
+
+                        <p>
+                            Won:
+                            <strong id="wonCount">0</strong>
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+
+<!-- =====================================================
+     CUSTOMER MODAL
+===================================================== -->
+
+<div
+    class="modal-overlay"
+    id="customerModal"
+>
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <h2>
+                Add Customer
+            </h2>
+
+            <button
+                class="modal-close"
+                onclick="closeModal('customerModal')"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="customerForm">
+
+            <div class="modal-body">
+
+                <div class="form-group">
+
+                    <label>
+                        Customer Name *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="customerName"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label>
+                            Company
+                        </label>
+
+                        <input
+                            type="text"
+                            id="customerCompany"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Phone
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="customerPhone"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="customerEmail"
+                    >
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label>
+                            Status
+                        </label>
+
+                        <select id="customerStatus">
+
+                            <option value="Active">
+                                Active
+                            </option>
+
+                            <option value="Prospect">
+                                Prospect
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Source
+                        </label>
+
+                        <select id="customerSource">
+
+                            <option value="Website">
+                                Website
+                            </option>
+
+                            <option value="Referral">
+                                Referral
+                            </option>
+
+                            <option value="Social Media">
+                                Social Media
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Notes
+                    </label>
+
+                    <textarea id="customerNotes"></textarea>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    onclick="closeModal('customerModal')"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                >
+                    Save Customer
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     LEAD MODAL
+===================================================== -->
+
+<div
+    class="modal-overlay"
+    id="leadModal"
+>
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <h2>
+                Add Lead
+            </h2>
+
+            <button
+                class="modal-close"
+                onclick="closeModal('leadModal')"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="leadForm">
+
+            <div class="modal-body">
+
+                <div class="form-group">
+
+                    <label>
+                        Lead Name *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="leadName"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Company
+                    </label>
+
+                    <input
+                        type="text"
+                        id="leadCompany"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="leadEmail"
+                    >
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label>
+                            Source
+                        </label>
+
+                        <select id="leadSource">
+
+                            <option value="Website">
+                                Website
+                            </option>
+
+                            <option value="Referral">
+                                Referral
+                            </option>
+
+                            <option value="LinkedIn">
+                                LinkedIn
+                            </option>
+
+                            <option value="Social Media">
+                                Social Media
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Status
+                        </label>
+
+                        <select id="leadStatus">
+
+                            <option value="New">
+                                New
+                            </option>
+
+                            <option value="Contacted">
+                                Contacted
+                            </option>
+
+                            <option value="Qualified">
+                                Qualified
+                            </option>
+
+                            <option value="Proposal">
+                                Proposal
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Estimated Value
+                    </label>
+
+                    <input
+                        type="number"
+                        id="leadValue"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    onclick="closeModal('leadModal')"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                >
+                    Save Lead
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     DEAL MODAL
+===================================================== -->
+
+<div
+    class="modal-overlay"
+    id="dealModal"
+>
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <h2>
+                Add Deal
+            </h2>
+
+            <button
+                class="modal-close"
+                onclick="closeModal('dealModal')"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="dealForm">
+
+            <div class="modal-body">
+
+                <div class="form-group">
+
+                    <label>
+                        Deal Name *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="dealName"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Customer
+                    </label>
+
+                    <input
+                        type="text"
+                        id="dealCustomer"
+                    >
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label>
+                            Deal Value
+                        </label>
+
+                        <input
+                            type="number"
+                            id="dealValue"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Stage
+                        </label>
+
+                        <select id="dealStage">
+
+                            <option value="New Lead">
+                                New Lead
+                            </option>
+
+                            <option value="Qualified">
+                                Qualified
+                            </option>
+
+                            <option value="Proposal">
+                                Proposal
+                            </option>
+
+                            <option value="Negotiation">
+                                Negotiation
+                            </option>
+
+                            <option value="Won">
+                                Won
+                            </option>
+
+                            <option value="Lost">
+                                Lost
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    onclick="closeModal('dealModal')"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                >
+                    Save Deal
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     TASK MODAL
+===================================================== -->
+
+<div
+    class="modal-overlay"
+    id="taskModal"
+>
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <h2>
+                Add Task
+            </h2>
+
+            <button
+                class="modal-close"
+                onclick="closeModal('taskModal')"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="taskForm">
+
+            <div class="modal-body">
+
+                <div class="form-group">
+
+                    <label>
+                        Task Title *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="taskTitle"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Customer
+                    </label>
+
+                    <input
+                        type="text"
+                        id="taskCustomer"
+                    >
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label>
+                            Due Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="taskDate"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Priority
+                        </label>
+
+                        <select id="taskPriority">
+
+                            <option value="Low">
+                                Low
+                            </option>
+
+                            <option value="Medium" selected>
+                                Medium
+                            </option>
+
+                            <option value="High">
+                                High
+                            </option>
+
+                            <option value="Urgent">
+                                Urgent
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    onclick="closeModal('taskModal')"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                >
+                    Save Task
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- TOAST -->
+
+<div
+    class="toast"
+    id="toast"
+>
+    <span id="toastMessage">
+        Done
+    </span>
+</div>
+
+
+
+<!-- =====================================================
+     AUTHENTICATION JAVASCRIPT
+===================================================== -->
+
+<script>
+
+    /*
+       =====================================================
+       SMARTCRM LOGIN / REGISTER
+       =====================================================
+    */
+
+
+    function getUsers() {
+
+        return JSON.parse(
+            localStorage.getItem("smartcrm_users") || "[]"
+        );
+
+    }
+
+
+    function saveUsers(users) {
+
+        localStorage.setItem(
+            "smartcrm_users",
+            JSON.stringify(users)
+        );
+
+    }
+
+
+    function showLogin() {
+
+        document
+            .getElementById("loginForm")
+            .classList.add("active");
+
+        document
+            .getElementById("registerForm")
+            .classList.remove("active");
+
+        clearAuthMessages();
+
+    }
+
+
+    function showRegister() {
+
+        document
+            .getElementById("registerForm")
+            .classList.add("active");
+
+        document
+            .getElementById("loginForm")
+            .classList.remove("active");
+
+        clearAuthMessages();
+
+    }
+
+
+    function clearAuthMessages() {
+
+        document
+            .getElementById("loginMessage")
+            .className = "auth-message";
+
+        document
+            .getElementById("registerMessage")
+            .className = "auth-message";
+
+        document
+            .getElementById("loginMessage")
+            .textContent = "";
+
+        document
+            .getElementById("registerMessage")
+            .textContent = "";
+
+    }
+
+
+    function showAuthMessage(
+        elementId,
+        message,
+        type
+    ) {
+
+        const element =
+            document.getElementById(elementId);
+
+        element.textContent = message;
+
+        element.className =
+            "auth-message " + type;
+
+    }
+
+
+    function togglePassword(
+        inputId,
+        button
+    ) {
+
+        const input =
+            document.getElementById(inputId);
+
+        if (input.type === "password") {
+
+            input.type = "text";
+
+            button.textContent = "🙈";
+
+        } else {
+
+            input.type = "password";
+
+            button.textContent = "👁";
+
+        }
+
+    }
+
+
+    /*
+       REGISTER
+    */
+
+    document
+        .getElementById("registerForm")
+        .addEventListener(
+            "submit",
+            function(event) {
+
+                event.preventDefault();
+
+
+                const name =
+                    document
+                    .getElementById("registerName")
+                    .value
+                    .trim();
+
+
+                const email =
+                    document
+                    .getElementById("registerEmail")
+                    .value
+                    .trim()
+                    .toLowerCase();
+
+
+                const password =
+                    document
+                    .getElementById("registerPassword")
+                    .value;
+
+
+                const confirmPassword =
+                    document
+                    .getElementById("confirmPassword")
+                    .value;
+
+
+                const terms =
+                    document
+                    .getElementById("terms")
+                    .checked;
+
+
+                if (!name || !email || !password) {
+
+                    showAuthMessage(
+                        "registerMessage",
+                        "Please complete all required fields.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                if (password.length < 6) {
+
+                    showAuthMessage(
+                        "registerMessage",
+                        "Password must contain at least 6 characters.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                if (password !== confirmPassword) {
+
+                    showAuthMessage(
+                        "registerMessage",
+                        "Passwords do not match.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                if (!terms) {
+
+                    showAuthMessage(
+                        "registerMessage",
+                        "Please accept the terms to continue.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                const users = getUsers();
+
+
+                const existingUser =
+                    users.find(
+                        user => user.email === email
+                    );
+
+
+                if (existingUser) {
+
+                    showAuthMessage(
+                        "registerMessage",
+                        "An account with this email already exists.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                const newUser = {
+
+                    id: Date.now(),
+
+                    name: name,
+
+                    email: email,
+
+                    password: password,
+
+                    createdAt:
+                        new Date().toISOString()
+
+                };
+
+
+                users.push(newUser);
+
+                saveUsers(users);
+
+
+                showAuthMessage(
+                    "registerMessage",
+                    "Account created successfully. You can now sign in.",
+                    "success"
+                );
+
+
+                setTimeout(
+                    function() {
+
+                        document
+                            .getElementById("loginEmail")
+                            .value = email;
+
+                        showLogin();
+
+                    },
+                    1200
+                );
+
+            }
+        );
+
+
+
+    /*
+       LOGIN
+    */
+
+    document
+        .getElementById("loginForm")
+        .addEventListener(
+            "submit",
+            function(event) {
+
+                event.preventDefault();
+
+
+                const email =
+                    document
+                    .getElementById("loginEmail")
+                    .value
+                    .trim()
+                    .toLowerCase();
+
+
+                const password =
+                    document
+                    .getElementById("loginPassword")
+                    .value;
+
+
+                const remember =
+                    document
+                    .getElementById("rememberMe")
+                    .checked;
+
+
+                const users = getUsers();
+
+
+                const user =
+                    users.find(
+                        item =>
+                            item.email === email &&
+                            item.password === password
+                    );
+
+
+                if (!user) {
+
+                    showAuthMessage(
+                        "loginMessage",
+                        "Invalid email or password.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                localStorage.setItem(
+                    "smartcrm_current_user",
+                    JSON.stringify(user)
+                );
+
+
+                if (remember) {
+
+                    localStorage.setItem(
+                        "smartcrm_remember",
+                        "true"
+                    );
+
+                } else {
+
+                    localStorage.removeItem(
+                        "smartcrm_remember"
+                    );
+
+                }
+
+
+                openCRM(user);
+
+            }
+        );
+
+
+
+    /*
+       OPEN CRM
+    */
+
+    function openCRM(user) {
+
+        document
+            .getElementById("authScreen")
+            .style.display = "none";
+
+
+        document
+            .getElementById("crmApp")
+            .classList.add("visible");
+
+
+        const firstName =
+            user.name
+            .split(" ")[0];
+
+
+        document
+            .getElementById("topUserName")
+            .textContent = user.name;
+
+
+        document
+            .getElementById("loggedUserName")
+            .textContent =
+                "Signed in as " + user.email;
+
+
+        document
+            .getElementById("userAvatar")
+            .textContent =
+                getInitials(user.name);
+
+
+        if (
+            typeof initializeCRM === "function"
+        ) {
+
+            initializeCRM();
+
+        }
+
+    }
+
+
+    function getInitials(name) {
+
+        return name
+            .split(" ")
+            .map(
+                part => part.charAt(0)
+            )
+            .join("")
+            .substring(0, 2)
+            .toUpperCase();
+
+    }
+
+
+
+    /*
+       LOGOUT
+    */
+
+    function logout() {
+
+        localStorage.removeItem(
+            "smartcrm_current_user"
+        );
+
+        document
+            .getElementById("crmApp")
+            .classList.remove("visible");
+
+        document
+            .getElementById("authScreen")
+            .style.display = "flex";
+
+        document
+            .getElementById("loginPassword")
+            .value = "";
+
+        showLogin();
+
+    }
+
+
+
+    /*
+       FORGOT PASSWORD
+    */
+
+    function forgotPassword() {
+
+        const email =
+            document
+            .getElementById("loginEmail")
+            .value
+            .trim();
+
+
+        if (!email) {
+
+            showAuthMessage(
+                "loginMessage",
+                "Enter your email address first.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        const users = getUsers();
+
+
+        const user =
+            users.find(
+                item =>
+                    item.email ===
+                    email.toLowerCase()
+            );
+
+
+        if (!user) {
+
+            showAuthMessage(
+                "loginMessage",
+                "No account was found with that email.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        showAuthMessage(
+            "loginMessage",
+            "Password reset would normally be sent to your email.",
+            "success"
+        );
+
+    }
+
+
+
+    /*
+       PASSWORD STRENGTH
+    */
+
+    document
+        .getElementById("registerPassword")
+        .addEventListener(
+            "input",
+            function() {
+
+                const password =
+                    this.value;
+
+                const bar =
+                    document
+                    .getElementById("strengthBar");
+
+
+                let strength = 0;
+
+
+                if (password.length >= 6)
+                    strength++;
+
+
+                if (/[A-Z]/.test(password))
+                    strength++;
+
+
+                if (/[0-9]/.test(password))
+                    strength++;
+
+
+                if (/[^A-Za-z0-9]/.test(password))
+                    strength++;
+
+
+                const colors = [
+                    "#dc2626",
+                    "#f59e0b",
+                    "#eab308",
+                    "#16a34a"
+                ];
+
+
+                const widths = [
+                    "25%",
+                    "50%",
+                    "75%",
+                    "100%"
+                ];
+
+
+                if (strength > 0) {
+
+                    bar.style.width =
+                        widths[strength - 1];
+
+                    bar.style.background =
+                        colors[strength - 1];
+
+                } else {
+
+                    bar.style.width = "0";
+
+                }
+
+            }
+        );
+
+
+
+    /*
+       AUTO LOGIN
+    */
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function() {
+
+            const currentUser =
+                localStorage.getItem(
+                    "smartcrm_current_user"
+                );
+
+
+            const remember =
+                localStorage.getItem(
+                    "smartcrm_remember"
+                );
+
+
+            if (
+                currentUser &&
+                remember === "true"
+            ) {
+
+                try {
+
+                    const user =
+                        JSON.parse(currentUser);
+
+                    openCRM(user);
+
+                } catch(error) {
+
+                    localStorage.removeItem(
+                        "smartcrm_current_user"
+                    );
+
+                }
+
+            }
+
+        }
+    );
+
+</script>
+
+
+
+<!-- =====================================================
+     EXISTING CRM JAVASCRIPT
+===================================================== -->
+
+<script src="script.js"></script>
+
+
+</body>
+</html>
